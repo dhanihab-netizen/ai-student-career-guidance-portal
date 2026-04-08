@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AI Career Guidance Portal</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI;
+}
+
+body{
+background:linear-gradient(135deg,#1f4037,#99f2c8);
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.container{
+width:900px;
+background:white;
+border-radius:15px;
+padding:40px;
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+header{
+text-align:center;
+margin-bottom:30px;
+}
+
+header h1{
+color:#2c3e50;
+font-size:32px;
+}
+
+header p{
+color:#666;
+}
+
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+}
+
+.card{
+background:#f7f9fc;
+padding:20px;
+border-radius:10px;
+box-shadow:0 5px 10px rgba(0,0,0,0.1);
+}
+
+label{
+font-weight:bold;
+display:block;
+margin-top:10px;
+}
+
+input,select{
+width:100%;
+padding:10px;
+margin-top:5px;
+border-radius:5px;
+border:1px solid #ccc;
+}
+
+button{
+margin-top:20px;
+padding:12px;
+width:100%;
+border:none;
+border-radius:6px;
+background:#3498db;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#2980b9;
+}
+
+.result{
+margin-top:20px;
+padding:15px;
+background:#ecfdf5;
+border-left:5px solid green;
+font-size:18px;
+}
+
+.roadmap{
+margin-top:10px;
+color:#333;
+}
+
+footer{
+margin-top:30px;
+text-align:center;
+color:#888;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+<h1>AI Career Guidance Portal</h1>
+<p>Discover your ideal tech career using AI-based recommendations</p>
+</header>
+
+<div class="grid">
+
+<div class="card">
+
+<h3> Your Profile</h3>
+
+<label>Skills</label>
+<input type="text" id="skills" placeholder="Python, Java, Design">
+
+<label>Interest Area</label>
+<input type="text" id="interest" placeholder="AI, Web, Security">
+
+<label>Preferred Work Style</label>
+<select id="work">
+<option value="development">Development</option>
+<option value="analysis">Analysis</option>
+<option value="design">Design</option>
+<option value="management">Management</option>
+</select>
+
+<button onclick="predictCareer()">Find My Career</button>
+
+</div>
+
+<div class="card">
+
+<h3> Career Recommendation</h3>
+
+<div id="result"></div>
+
+<div id="roadmap" class="roadmap"></div>
+
+</div>
+
+</div>
+
+<footer>
+AI Career Guidance System • Smart Career Discovery
+</footer>
+
+</div>
+
+<script>
+
+function predictCareer(){
+
+let skills=document.getElementById("skills").value.toLowerCase();
+let interest=document.getElementById("interest").value.toLowerCase();
+let work=document.getElementById("work").value;
+
+let career="";
+let roadmap="";
+
+if(skills.includes("python") || interest.includes("ai")){
+
+career="AI Engineer / Data Scientist";
+
+roadmap=`
+Roadmap:
+1. Learn Python
+2. Study Machine Learning
+3. Learn Deep Learning
+4. Work on AI projects
+5. Learn TensorFlow / PyTorch
+`;
+
+}
+
+else if(skills.includes("network") || interest.includes("security")){
+
+career="Cyber Security Analyst";
+
+roadmap=`
+ Roadmap:
+1. Learn Networking Basics
+2. Study Ethical Hacking
+3. Learn Linux
+4. Practice penetration testing
+5. Get security certifications
+`;
+
+}
+
+else if(skills.includes("design") || work==="design"){
+
+career="UI/UX Designer";
+
+roadmap=`
+ Roadmap:
+1. Learn Design Principles
+2. Master Figma / Adobe XD
+3. Study User Experience
+4. Build design portfolio
+`;
+
+}
+
+else if(skills.includes("java") || interest.includes("web")){
+
+career="Full Stack Developer";
+
+roadmap=`
+ Roadmap:
+1. Learn HTML, CSS, JavaScript
+2. Learn React / Angular
+3. Learn Backend (Node / Java)
+4. Build full stack projects
+`;
+
+}
+
+else if(work==="analysis"){
+
+career="Data Analyst";
+
+roadmap=`
+ Roadmap:
+1. Learn SQL
+2. Learn Excel & Power BI
+3. Learn Python for data analysis
+4. Build dashboards
+`;
+
+}
+
+else{
+
+career="Software Developer";
+
+roadmap=`
+Roadmap:
+1. Learn programming language
+2. Data structures & algorithms
+3. Build projects
+4. Learn system design
+`;
+
+}
+
+document.getElementById("result").innerHTML=
+"<div class='result'>Recommended Career: <b>"+career+"</b></div>";
+
+document.getElementById("roadmap").innerText=roadmap;
+
+}
+
+</script>
+
+</body>
+</html>
